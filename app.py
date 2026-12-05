@@ -2,7 +2,7 @@
 # Punto de entrada de la app Flask.
 import os
 
-from flask import Flask
+from flask import Flask, redirect
 from models.datos import inicializar_base_de_datos
 from controllers.movimientos import movimientos_bp
 
@@ -13,6 +13,12 @@ inicializar_base_de_datos()
 
 # Registra los controladores.
 app.register_blueprint(movimientos_bp)
+
+
+# La raíz "/" redirige a la página de nuevo movimiento.
+@app.route("/")
+def raiz():
+    return redirect("/nuevo-movimiento")
 
 
 if __name__ == "__main__":
