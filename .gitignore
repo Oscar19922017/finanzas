@@ -1,0 +1,11 @@
+datos.db
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.db-journal
+Insumos/
+QA.md
+BITACORA.md
+.opencode/

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movimientos del mes {{ mes }} – Finanzas personales</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+  <div class="container">
+    <a href="/nuevo-movimiento" class="enlace">← Volver al formulario</a>
+
+    <h1 class="titulo">Movimientos del mes <span class="mes-valor">{{ mes }}</span></h1>
+
+    {% if movimientos %}
+      {% for m in movimientos %}
+        <article class="movimiento">
+          <div class="movimiento-detalle">
+            <div class="movimiento-fecha">{{ m.fecha }}</div>
+            <div class="movimiento-tipo tipo-{{ m.tipo }}">{{ 'Ingreso' if m.tipo == 'ingreso' else 'Gasto' }}</div>
+            <div class="movimiento-descripcion">{{ m.descripcion }}</div>
+          </div>
+          <div class="movimiento-fila">
+            <span class="movimiento-categoria">{{ m.categoria if m.categoria else '-' }}</span>
+            <span class="movimiento-valor {{ 'valor-ingreso' if m.tipo == 'ingreso' else 'valor-gasto' }}">${{ m.valor }}</span>
+          </div>
+        </article>
+      {% endfor %}
+    {% else %}
+      <div class="vacio">No hay movimientos registrados en el mes {{ mes }}.</div>
+    {% endif %}
+
+    <div class="enlaces" style="margin-top: 24px;">
+      <a href="/nuevo-movimiento" class="boton boton-principal">Registrar nuevo movimiento</a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuevo ingreso o gasto – Finanzas personales</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1 class="titulo">Nuevo movimiento</h1>
+
+    {% if error %}
+      <div class="alerta">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="/nuevo-movimiento" class="formulario">
+      <label class="etiqueta" for="tipo">Tipo de movimiento <span class="requerido">*</span></label>
+
+      <input type="radio" id="tipo-ingreso" name="tipo" value="ingreso" {% if tipo == "ingreso" %}checked{% endif %}>
+      <label for="tipo-ingreso" class="opcion-label">Ingreso</label>
+
+      <input type="radio" id="tipo-gasto" name="tipo" value="gasto" {% if tipo == "gasto" %}checked{% endif %}>
+      <label for="tipo-gasto" class="opcion-label">Gasto</label>
+
+      <div class="campo categoria-campo" id="campo-categoria">
+        <label class="etiqueta" for="categoria">Categoría <span class="requerido">*</span></label>
+        <select name="categoria" id="categoria">
+          <option value="">-- Seleccione una categoría --</option>
+          <option value="esenciales" {% if categoria == "esenciales" %}selected{% endif %}>Esenciales</option>
+          <option value="disfrute" {% if categoria == "disfrute" %}selected{% endif %}>Disfrute</option>
+          <option value="ahorro e inversión" {% if categoria == "ahorro e inversión" %}selected{% endif %}>Ahorro e inversión</option>
+          <option value="imprevistos" {% if categoria == "imprevistos" %}selected{% endif %}>Imprevistos</option>
+        </select>
+        <p class="ayuda">Solo para gastos. Los ingresos se guardan sin categoría.</p>
+      </div>
+
+      <div class="campo">
+        <label class="etiqueta" for="fecha">Fecha <span class="requerido">*</span></label>
+        <input type="date" name="fecha" id="fecha" value="{{ fecha }}">
+      </div>
+
+      <div class="campo">
+        <label class="etiqueta" for="descripcion">Descripción <span class="requerido">*</span></label>
+        <input type="text" name="descripcion" id="descripcion" value="{{ descripcion }}" placeholder="Ej. Sueldo del mes">
+      </div>
+
+      <div class="campo">
+        <label class="etiqueta" for="valor">Valor (COP) <span class="requerido">*</span></label>
+        <input type="number" name="valor" id="valor" value="{{ valor }}" min="0" step="1" placeholder="Ej. 120000">
+        <span class="unidad">pesos colombianos</span>
+      </div>
+
+      <div class="botones">
+        <button type="submit" class="boton boton-principal">Guardar movimiento</button>
+        {% if mes %}
+          <a href="{{ url_for('movimientos.listar_movimientos', mes=mes) }}" class="boton boton-secundario">Ver lista del mes</a>
+        {% endif %}
+      </div>
+    </form>
+  </div>
+</body>
+</html>
